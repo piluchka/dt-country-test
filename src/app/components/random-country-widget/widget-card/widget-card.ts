@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnInit,
@@ -16,6 +17,7 @@ import { RouterLink } from '@angular/router';
   imports: [DatePipe, RouterLink],
   templateUrl: './widget-card.html',
   styleUrl: './widget-card.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class WidgetCard implements OnInit {
   constructor(private countryService: CountryService) {}

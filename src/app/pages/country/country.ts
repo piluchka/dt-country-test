@@ -1,4 +1,10 @@
-import { Component, OnInit, signal, WritableSignal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  signal,
+  WritableSignal,
+} from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import {
   catchError,
@@ -20,6 +26,7 @@ import { MatButtonModule } from '@angular/material/button';
   imports: [DatePipe, RouterLink, MatButtonModule],
   templateUrl: './country.html',
   styleUrl: './country.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Country implements OnInit {
   constructor(
