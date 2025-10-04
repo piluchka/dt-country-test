@@ -1,0 +1,23 @@
+@if (countryInfo() && nextHolidayInfo()) {
+  <div class="w-card">
+    <a [routerLink]="[countryCode]" class="w-card__country">{{
+      countryInfo()?.commonName
+    }}</a>
+    <div class="holiday">
+      <p class="holiday__title">🥳 The next holiday is going to be:</p>
+      <div class="holiday__name">{{ nextHolidayInfo()?.name }}</div>
+      <div class="holiday__date">
+        {{ nextHolidayInfo()?.date | date: "dd.MM.yy" }}
+      </div>
+    </div>
+  </div>
+} @else {
+  <div class="preview-card">
+    <div class="preview-card__title"></div>
+    <div class="preview-card__inner">
+      <p class="preview-card__text"></p>
+      <div class="preview-card__name"></div>
+      <div class="preview-card__date"></div>
+    </div>
+  </div>
+}

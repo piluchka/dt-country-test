@@ -1,0 +1,41 @@
+@import "../../../../assets/styles/widget-preview";
+
+@include preview-widget();
+
+.w-card {
+  background-color: pink;
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  &__country {
+    font-size: 22px;
+    line-height: 1.2;
+    align-self: start;
+    transition: color 0.3s;
+
+    &:hover {
+      color: #bd2db3;
+    }
+  }
+
+  .holiday {
+    &__title {
+      text-decoration: underline;
+      margin-bottom: 10px;
+    }
+
+    &__name {
+      color: rgb(189, 55, 199);
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 1.2;
+    }
+
+    &__date {
+      font-style: italic;
+    }
+  }
+}

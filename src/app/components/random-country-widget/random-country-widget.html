@@ -1,0 +1,7 @@
+<div class="widget">
+  @for (code of countriesRandomCodes; track $index) {
+    <div class="widget__card">
+      <app-widget-card [countryCode]="code"></app-widget-card>
+    </div>
+  }
+</div>
