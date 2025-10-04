@@ -1,0 +1,70 @@
+@if (countryInfo() && !isLoading()) {
+  <div class="country">
+    <div class="country__container">
+      <a class="back-action" mat-raised-button [routerLink]="['/']">Back</a>
+      <h1 class="country__name">{{ countryInfo()?.commonName }}</h1>
+
+      <div class="country__content">
+        <p><span>Official name:</span> {{ countryInfo()?.officialName }}</p>
+        <p><span>Region:</span> {{ countryInfo()?.region }}</p>
+        <div class="country__borders">
+          <span>Borders:</span>
+          <ul class="border-list">
+            @for (border of countryInfo()?.borders; track border.countryCode) {
+              <li class="border-list__item">
+                <a
+                  class="border-list__link"
+                  [routerLink]="['/', border.countryCode]"
+                  >{{ border.commonName }}</a
+                >
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+      <div class="country__holidays">
+        <h2 class="country__holidays-title">
+          Holidays in {{ countryInfo()?.commonName }} in {{ selectedYear }}
+        </h2>
+        <div class="holidays" [class.empty]="!holidaysInfo()">
+          @if (holidaysInfo()) {
+            @for (holiday of holidaysInfo(); track holiday.date) {
+              <div class="holiday-card">
+                <p class="holiday-card__title">{{ holiday.name }}</p>
+                <p class="holiday-card__date">
+                  {{ holiday.date | date: "dd.MM.yy" }}
+                </p>
+                <div class="statuses">
+                  @for (type of holiday.types; track type) {
+                    <div class="status">{{ type }}</div>
+                  }
+                </div>
+              </div>
+            }
+          } @else {
+            <p class="no-holidays">
+              No holidays in {{ countryInfo()?.commonName }} :(
+            </p>
+          }
+        </div>
+      </div>
+
+      <div class="country__actions">
+        @for (year of yearsList; track year) {
+          <button (click)="updateHolidaysInfo(year)" mat-raised-button>
+            {{ year }}
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+} @else if (!countryInfo() && !isLoading()) {
+  <div class="country">
+    <div class="country__container">
+      <a class="back-action" mat-raised-button [routerLink]="['/']">
+        Go to the search
+      </a>
+      <p class="no-country">No country found!</p>
+    </div>
+  </div>
+}

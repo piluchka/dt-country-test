@@ -1,0 +1,143 @@
+.country {
+  width: 100%;
+  background-color: pink;
+  min-height: 100vh;
+
+  &__container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    margin-bottom: 600px;
+
+    .no-country {
+      font-size: 100px;
+    }
+  }
+
+  .back-action {
+    font-size: 16px;
+    color: #fff;
+    padding: 5px;
+    background-color: #880880;
+    border-radius: 10px;
+    transition: background-color 0.3s;
+
+    &:hover {
+      background-color: #bd2db3;
+    }
+  }
+
+  p {
+    font-size: 20px;
+  }
+
+  span {
+    font-size: 26px;
+    text-decoration: underline;
+  }
+
+  &__name {
+    text-align: center;
+    font-size: 56px;
+    margin-bottom: 50px;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 60px;
+
+    .border-list {
+      &__item {
+        margin-left: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        &::before {
+          content: "";
+          display: block;
+          width: 5px;
+          height: 5px;
+          background-color: rgb(120, 3, 105);
+          flex: 0 0 5px;
+        }
+      }
+
+      &__link {
+        font-size: 20px;
+        transition: color 0.3s;
+        &:hover {
+          color: #880880;
+        }
+      }
+    }
+  }
+
+  &__holidays {
+    margin-bottom: 50px;
+    &-title {
+      text-align: center;
+      line-height: 1.2;
+      font-size: 36px;
+      color: purple;
+      margin-bottom: 40px;
+    }
+    .holidays {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+
+      &.empty {
+        display: block;
+        .no-holidays {
+          text-align: center;
+        }
+      }
+
+      .holiday-card {
+        min-width: 200px;
+        background-color: #fff;
+        padding: 10px;
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+
+        &__title {
+          margin-bottom: 10px;
+          line-height: 1.2;
+          font-size: 18px;
+          font-weight: 600;
+          flex: 1;
+        }
+
+        &__date {
+          margin-bottom: 10px;
+          font-style: italic;
+          font-size: 14px;
+        }
+
+        .statuses {
+          display: flex;
+          align-items: center;
+          gap: 5px;
+
+          .status {
+            padding: 2px 5px;
+            background-color: #ffbde7;
+            border-radius: 5px;
+            font-size: 12px;
+          }
+        }
+      }
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}

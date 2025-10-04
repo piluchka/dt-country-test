@@ -1,0 +1,33 @@
+<div class="home">
+  @if (searchDataLoadedSubject | async) {
+    <h1 class="home__title">
+      Welcome! Search for the country and its holidays!
+    </h1>
+    <div class="search">
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Search the country</mat-label>
+        <input
+          type="text"
+          matInput
+          [formControl]="countrySearchControl"
+          [matAutocomplete]="auto"
+        />
+        <mat-autocomplete #auto="matAutocomplete">
+          @for (country of filteredCountryList(); track country.countryCode) {
+            <mat-option (click)="routeToCountry(country)">
+              <p>{{ country.name }}</p>
+            </mat-option>
+          }
+        </mat-autocomplete>
+      </mat-form-field>
+    </div>
+  }
+  <section class="widget">
+    <h2 class="widget__title">
+      3 random next holidays from different countries
+    </h2>
+    <app-random-country-widget
+      [countryList]="countryList()"
+    ></app-random-country-widget>
+  </section>
+</div>

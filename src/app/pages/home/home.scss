@@ -1,0 +1,32 @@
+.home {
+  padding: 50px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 40px;
+  &__title {
+    font-size: 26px;
+    line-height: 1.2;
+    font-weight: 600;
+  }
+
+  .search {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 570px;
+
+    mat-form-field {
+      width: 100%;
+    }
+  }
+
+  .widget {
+    margin-top: 50px;
+    &__title {
+      margin-bottom: 20px;
+      color: palevioletred;
+    }
+  }
+}
