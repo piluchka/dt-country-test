@@ -7,20 +7,25 @@
       <div class="country__content">
         <p><span>Official name:</span> {{ countryInfo()?.officialName }}</p>
         <p><span>Region:</span> {{ countryInfo()?.region }}</p>
-        <div class="country__borders">
-          <span>Borders:</span>
-          <ul class="border-list">
-            @for (border of countryInfo()?.borders; track border.countryCode) {
-              <li class="border-list__item">
-                <a
-                  class="border-list__link"
-                  [routerLink]="['/', border.countryCode]"
-                  >{{ border.commonName }}</a
-                >
-              </li>
-            }
-          </ul>
-        </div>
+        @if ((countryInfo()?.borders?.length ?? 0) > 0) {
+          <div class="country__borders">
+            <span>Borders:</span>
+            <ul class="border-list">
+              @for (
+                border of countryInfo()?.borders;
+                track border.countryCode
+              ) {
+                <li class="border-list__item">
+                  <a
+                    class="border-list__link"
+                    [routerLink]="['/', border.countryCode]"
+                    >{{ border.commonName }}</a
+                  >
+                </li>
+              }
+            </ul>
+          </div>
+        }
       </div>
       <div class="country__holidays">
         <h2 class="country__holidays-title">
